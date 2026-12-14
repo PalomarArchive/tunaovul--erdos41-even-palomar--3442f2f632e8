@@ -1,0 +1,227 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 41 for even h: infinite B_{2k} sets are thin (Chen's theorem)"
+  description: >-
+    A set A of natural numbers is a B_h set if any two multisets of h
+    elements of A with the same sum are equal (summands may repeat). Erdős
+    Problem 41 asks whether every infinite B_3 set A satisfies
+    liminf |A ∩ [1, N]| / N^(1/3) = 0, and Erdős offered a prize for the same
+    question for every h ≥ 2. For odd h it is open. For even h it is known:
+    Erdős proved the case h = 2, Nash (1989) the case h = 4, and Sheng Chen
+    every even h (Acta Arithmetica 1993; erdosproblems.com cites his 1996
+    note in the Journal of Number Theory). This formalization proves the even
+    case: for every k ≥ 1, every infinite B_{2k} set A ⊆ ℕ satisfies
+    liminf_{N→∞} |A ∩ [1, N]| / N^(1/(2k)) = 0. The proof adapts Rackham and
+    Šarka's proof (2010, Theorem 3.1, dimension 1). Counting multisets gives
+    |A ∩ [1, N]|^(2k) ≤ (2k)! (2kN + 1). For a parameter v and
+    n = v^(2k-1), the k-multisets of A ∩ [1, vn] are sorted into blocks of
+    length kn + 1 by their sums; the B_{2k} property bounds the energy
+    (the sum of the squared block sizes) by O(n), because two multisets in
+    one block with no common element are determined by the difference of
+    their sums. Summation by parts then turns a lower bound
+    |A ∩ [1, N]|^(2k) ≥ δN for all large N into a bound on the harmonic
+    numbers, which fails for large v.
+  authors:
+    - "Tuna Ovul"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tuna Ovul"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B83", "11B13"]
+
+sources:
+  - title: "On Sidon sequences of even orders"
+    authors:
+      - "Sheng Chen"
+    id: "doi:10.4064/aa-64-4-325-330"
+    type: paper
+    location: "Acta Arithmetica 64 (1993), 325-330"
+    relationship: formalizes
+    note: >-
+      The paper proves liminf |A ∩ [1, N]| (log N / N)^(1/(2k)) < ∞ for every
+      B_{2k} sequence. The formalization proves the weaker consequence
+      liminf |A ∩ [1, N]| / N^(1/(2k)) = 0 asked in Erdős Problem 41; the
+      logarithmic factor is not formalized. The paper itself was not
+      consulted: its statement is taken from its zbMATH review
+      (Zbl 0781.11010) and from Rackham and Šarka (2010), whose proof is the
+      one adapted here.
+    author_endorsement: not-contacted
+  - title: "A note on B_{2k} sequences"
+    authors:
+      - "Sheng Chen"
+    id: "doi:10.1006/jnth.1996.0001"
+    type: paper
+    location: "Journal of Number Theory 56 (1996), 1-3"
+    relationship: background
+    note: >-
+      The paper erdosproblems.com cites for the even case. Its main bound,
+      liminf (|A ∩ [1, N]| / N^(1/(2k))) (log N)^(1/(4k-4)) < ∞ for every
+      B_{2k} sequence (per its zbMATH review, Zbl 0865.11011), also implies
+      the formalized statement. The paper itself was not consulted.
+    author_endorsement: not-contacted
+  - title: "B_h sequences in higher dimensions"
+    authors:
+      - "Laurence Rackham"
+      - "Paulius Šarka"
+    id: "doi:10.37236/306"
+    type: paper
+    location: "Electronic Journal of Combinatorics 17 (2010), R35"
+    relationship: adapts
+    note: >-
+      The Lean proof follows the proof of Theorem 3.1 in dimension d = 1,
+      which gives Chen's theorem, adapted to the statement liminf = 0:
+      multisets are counted directly, so no passage from B_{2k} to B_k sets
+      is needed, and summation by parts with Cauchy-Schwarz is one induction.
+    author_endorsement: not-contacted
+  - title: "On B_4-sequences"
+    authors:
+      - "J. C. M. Nash"
+    id: "doi:10.4153/CMB-1989-064-2"
+    type: paper
+    location: "Canadian Mathematical Bulletin 32 (1989), 446-449"
+    relationship: background
+    note: "The case h = 4, with a logarithmic factor."
+    author_endorsement: not-contacted
+  - title: "Erdős Problem #41"
+    authors:
+      - "Thomas F. Bloom"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    id: "https://www.erdosproblems.com/41"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/41"
+    relationship: background
+    note: >-
+      The problem asks the question for h = 3, which is open. The page notes
+      that the prize question covers every h ≥ 2 and that the case h = 4 was
+      proved by Nash and every even h by Chen. That even case is the result
+      formalized here.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/54914c8e4fcb429392af49d784274db329ae9feb/FormalConjectures/ErdosProblems/41.lean"
+    relationship: builds-on
+    note: >-
+      The definition Erdos41.NtupleCondition is copied verbatim from this file
+      into Erdos41Even/Statement.lean, and Challenge.lean restates it in the
+      same source form; Comparator checks that the two are the same term. The
+      file states the open case h = 3 (Erdos41.erdos_41) and the case h = 2
+      (Erdos41.erdos_41.variants.pairwise), not the even case. A
+      formal-conjectures pull request adding the even case as
+      Erdos41.erdos_41.variants.even, with a link to this entry, is planned.
+      The type of Erdos41Even.erdos_41_variants_even is that declaration's
+      type written with ∀ and → in place of named binders; Lean checks that
+      the two are the same term up to binder names.
+  - id: "https://github.com/tunaovul/erdos41-even-lean/tree/c3270acbcecfd21a73402d2869f71445d6ace4f9"
+    relationship: other
+    note: >-
+      The same proof, built against formal-conjectures (commit 54914c8e) on
+      Lean v4.33.1. This repository is a port of it to Lean v4.35.0, the
+      module system and Mathlib alone; the mathematical argument and the
+      proof text are unchanged.
+  - id: "https://github.com/laughingbear/erdos-sidon-liminf-lean"
+    relationship: independent
+    note: >-
+      A Lean proof of the case h = 2 (k = 1, Erdős's theorem on Sidon sets),
+      against formal-conjectures' Erdos41.erdos_41.variants.pairwise.
+
+status:
+  scope: >-
+    Formalizes, for every k ≥ 1 and every infinite set A ⊆ ℕ whose sums of
+    2k elements determine the summands (up to order, repetition allowed),
+    that liminf_{N→∞} |A ∩ [1, N]| / N^(1/(2k)) = 0, with Lean's liminf on
+    the reals. Chen's stronger bounds with logarithmic factors, sets in
+    higher dimensions, and the odd case h ≥ 3 of Erdős Problem 41 (open) are
+    not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Wrote the proof in one session of about 75 minutes. The orchestrating
+        session reshaped Rackham and Šarka's argument for Lean, checked each
+        lemma numerically, fixed the lemma signatures, and wrote the analytic
+        lemmas and the main file; two worker sessions wrote the counting and
+        energy modules against those signatures. All runs had Lean compiler
+        feedback through a Lean language-server tool and used a research
+        harness with a locked statement, kernel-checked verification and
+        standard axioms only.
+      cost:
+        wall_time: "about 75 minutes"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: >-
+        The orchestrating session received the locked statement, a literature
+        dossier and a one-page brief; the workers received a proof sheet and
+        the fixed signatures. A separate blind attempt, given the locked
+        statement only, found a different proof in about 16 minutes; that
+        proof is not the one in this repository.
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Orchestration, the literature dossier and statement checks, an
+        independent review of the proof route before formalization, cleanup
+        and documentation, and the port of the proof to this Palomar layout
+        (module system, Lean v4.35.0, Mathlib-only Challenge).
+      cost:
+        wall_time: "not fully tracked"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based (Claude Max), not tracked per run"
+  notes: >-
+    No human wrote the Lean proof. The human chose the target and approved
+    the formal statement before any proving; AI agents wrote and checked the
+    proof, and the Lean kernel checked it. The tools used are Lean 4 and
+    Mathlib, Claude Code, and the harness described above.
+
+fidelity:
+  divergences: >-
+    The formalized statement is the liminf = 0 form of Erdős Problem 41 for
+    even h, which is weaker than Chen's theorem (the logarithmic factor is
+    not formalized). The papers take A to be a set of positive integers;
+    here A ⊆ ℕ may contain 0, which changes nothing because the count starts
+    at 1. As in the papers, the B_{2k} condition allows repeated summands.
+    k = 0 is excluded, since then every set satisfies the condition.
+
+review:
+  status: "unchecked"
+  reviewers:
+    - "none"
+  notes: >-
+    No human has reviewed the Lean proof. Correctness rests on the Lean
+    kernel and the independent kernels run by Comparator. Before the Lean
+    work, a fresh AI session that had not written the proof route reviewed
+    it against Rackham and Šarka's paper and found no errors; the gaps it
+    listed were already handled in the Lean code being written. The formal
+    statement was approved by the human maintainer before proving, and the
+    B_h condition is the definition of google-deepmind/formal-conjectures.
+
+alignment:
+  namespace: "Erdos41Even"
+  statements:
+    - source: "Erdős Problem 41 for even h = 2k, a consequence of Chen's theorem (Acta Arith. 64 (1993))"
+      lean: "Erdos41Even.erdos_41_variants_even"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        For every k ≥ 1 and every A : Set ℕ with Erdos41.NtupleCondition A
+        (2 * k) and A.Infinite: Filter.atTop.liminf (fun N => (A ∩ Set.Icc 1
+        N).ncard / (N : ℝ) ^ (1 / (2 * k : ℝ))) = 0. This is the planned
+        formal-conjectures statement Erdos41.erdos_41.variants.even.
+
+acknowledgements: >-
+  Mathlib. The definition Erdos41.NtupleCondition is copied from
+  google-deepmind/formal-conjectures (Apache-2.0, copyright The Formal
+  Conjectures Authors).
