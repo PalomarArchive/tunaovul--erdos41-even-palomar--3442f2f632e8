@@ -60,8 +60,11 @@ sources:
     note: >-
       The paper erdosproblems.com cites for the even case. Its main bound,
       liminf (|A ∩ [1, N]| / N^(1/(2k))) (log N)^(1/(4k-4)) < ∞ for every
-      B_{2k} sequence (per its zbMATH review, Zbl 0865.11011), also implies
-      the formalized statement. The paper itself was not consulted.
+      B_{2k} sequence, is stated in its zbMATH review (Zbl 0865.11011)
+      without a range for k. The exponent is defined only for k ≥ 2, so the
+      bound concerns k ≥ 2, where it implies the formalized statement. The
+      case k = 1 (h = 2) is due to Erdős. The paper itself was not
+      consulted.
     author_endorsement: not-contacted
   - title: "B_h sequences in higher dimensions"
     authors:
